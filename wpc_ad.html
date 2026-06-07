@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WP Creative — Brand Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --o:#F7991C; --g:#51B048; --y:#FDDB00; --navy:#09102E;
+  --font:'Inter',sans-serif;
+}
+html,body { width:100%;height:100%;overflow:hidden;background:var(--navy);font-family:var(--font);color:#fff; }
+
+/* ── STAGE ── */
+.stage { width:100vw;height:100vh;position:relative;overflow:hidden;background:var(--navy); }
+
+/* ── AMBIENT BLOBS ── */
+@keyframes blob1 { 0%,100%{opacity:0;transform:scale(0.8) translate(0,0);} 50%{opacity:0.07;transform:scale(1.2) translate(20px,-20px);} }
+@keyframes blob2 { 0%,100%{opacity:0;transform:scale(0.8);} 50%{opacity:0.05;transform:scale(1.15);} }
+.blob { position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none; }
+.bl1  { width:600px;height:600px;background:var(--o);top:-200px;left:-150px;animation:blob1 8s ease-in-out infinite; }
+.bl2  { width:500px;height:500px;background:var(--g);bottom:-150px;right:-100px;animation:blob2 10s 2s ease-in-out infinite; }
+.bl3  { width:300px;height:300px;background:var(--y);top:30%;right:5%;opacity:0;animation:blob2 7s 4s ease-in-out infinite; }
+
+/* ── SCENE ENGINE — 18s cycle ── */
+/* S1: 0–4s   logo         */
+/* S2: 4–7s   statement    */
+/* S3: 7–9.5s colours      */
+/* S4: 9.5–14s variations  */
+/* S5: 14–16s pillars      */
+/* S6: 16–18s stats+cta   */
+
+.scene { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none; }
+
+.s1 { animation: sc1 18s linear infinite; z-index:10; }
+.s2 { animation: sc2 18s linear infinite; z-index:9; }
+.s3 { animation: sc3 18s linear infinite; z-index:9; }
+.s4 { animation: sc4 18s linear infinite; z-index:9; }
+.s5 { animation: sc5 18s linear infinite; z-index:9; }
+.s6 { animation: sc6 18s linear infinite; z-index:9; }
+
+@keyframes sc1 { 0%{opacity:0;} 2%{opacity:1;} 20%{opacity:1;} 23%{opacity:0;} 100%{opacity:0;} }
+@keyframes sc2 { 0%,22%{opacity:0;} 25%{opacity:1;} 37%{opacity:1;} 40%{opacity:0;} 100%{opacity:0;} }
+@keyframes sc3 { 0%,39%{opacity:0;} 42%{opacity:1;} 51%{opacity:1;} 54%{opacity:0;} 100%{opacity:0;} }
+@keyframes sc4 { 0%,53%{opacity:0;} 56%{opacity:1;} 76%{opacity:1;} 79%{opacity:0;} 100%{opacity:0;} }
+@keyframes sc5 { 0%,76%{opacity:0;} 78%{opacity:1;} 87%{opacity:1;} 90%{opacity:0;} 100%{opacity:0;} }
+@keyframes sc6 { 0%,89%{opacity:0;} 92%{opacity:1;} 99%{opacity:1;} 100%{opacity:0;} }
+
+/* ─ SCENE 1: LOGO ─ */
+.logo-svg { width:clamp(240px,32vw,440px);overflow:visible;filter:drop-shadow(0 8px 48px rgba(0,0,0,0.7));margin-bottom:20px; }
+
+@keyframes aO  { 0%,2%{transform:scale(0) rotate(-15deg);opacity:0;} 8%{transform:scale(1.18) rotate(4deg);opacity:1;} 12%{transform:scale(1) rotate(0deg);opacity:1;} 18%{transform:scale(1) translateY(-6px);} 21%{opacity:1;} 23%{opacity:0;transform:scale(0) rotate(-15deg);} 100%{opacity:0;transform:scale(0) rotate(-15deg);} }
+@keyframes aG  { 0%,4%{transform:scaleY(0);opacity:0;} 10%{transform:scaleY(1.12);opacity:1;} 13%{transform:scaleY(1);opacity:1;} 18%{transform:scaleY(1) translateY(-6px);} 21%{opacity:1;} 23%{opacity:0;transform:scaleY(0);} 100%{opacity:0;transform:scaleY(0);} }
+@keyframes aYS { 0%,3%{transform:scale(0) rotate(-15deg);opacity:0;} 9%{transform:scale(1.18) rotate(4deg);opacity:1;} 12%{transform:scale(1) rotate(0deg);opacity:1;} 18%{transform:scale(1) translateY(-6px);} 21%{opacity:1;} 23%{opacity:0;transform:scale(0) rotate(-15deg);} 100%{opacity:0;transform:scale(0) rotate(-15deg);} }
+@keyframes aWP { 0%,11%{clip-path:inset(0 100% 0 0);opacity:0;} 16%{clip-path:inset(0 0% 0 0);opacity:1;} 21%{opacity:1;} 23%{opacity:0;clip-path:inset(0 100% 0 0);} 100%{opacity:0;} }
+@keyframes aCR { 0%,13%{clip-path:inset(0 100% 0 0);opacity:0;} 18%{clip-path:inset(0 0% 0 0);opacity:1;} 21%{opacity:1;} 23%{opacity:0;clip-path:inset(0 100% 0 0);} 100%{opacity:0;} }
+@keyframes aTG { 0%,19%{opacity:0;transform:translateY(8px);} 22%{opacity:1;transform:translateY(0);} 23%{opacity:0;} 100%{opacity:0;} }
+
+.ao  { transform-origin:28px 14px;    animation:aO  18s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.ag  { transform-origin:62px 9px;     animation:aG  18s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.ays { transform-origin:94px 16px;    animation:aYS 18s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.awp { animation:aWP 18s cubic-bezier(0.65,0,0.35,1) infinite; }
+.acr { animation:aCR 18s cubic-bezier(0.65,0,0.35,1) infinite; }
+.atg { animation:aTG 18s ease infinite; font-size:clamp(11px,1.3vw,16px);font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.3); }
+
+/* ══ PER-ELEMENT STAGGER ANIMATIONS (all 18s) ══
+   Entry: translateY(20px) opacity:0 → translateY(0) opacity:1
+   Exit:  translateY(0) opacity:1  → translateY(-10px) opacity:0  */
+
+/* S2: 22–40% */
+@keyframes e_eye { 0%,21%{opacity:0;transform:translateY(20px);} 25%{opacity:1;transform:translateY(0);} 37%{opacity:1;transform:translateY(0);} 40%{opacity:0;transform:translateY(-10px);} 100%{opacity:0;transform:translateY(-10px);} }
+@keyframes e_h   { 0%,22%{opacity:0;transform:translateY(20px);} 27%{opacity:1;transform:translateY(0);} 37%{opacity:1;transform:translateY(0);} 40.5%{opacity:0;transform:translateY(-10px);} 100%{opacity:0;} }
+@keyframes e_sub { 0%,23%{opacity:0;transform:translateY(20px);} 28%{opacity:1;transform:translateY(0);} 37%{opacity:1;transform:translateY(0);} 41%{opacity:0;transform:translateY(-10px);} 100%{opacity:0;} }
+
+/* S3: 39–56% — GPU-composited float + staggered shrink exit */
+@keyframes e_clbl {
+  0%,38%  { opacity:0; transform:translate3d(0,20px,0); }
+  42%     { opacity:1; transform:translate3d(0,0,0); }
+  50%     { opacity:1; transform:translate3d(0,0,0); }
+  54%     { opacity:0; transform:translate3d(0,-12px,0); }
+  100%    { opacity:0; }
+}
+@keyframes e_ch1 {
+  0%,39%  { opacity:0; transform:scale(0); }
+  43%     { opacity:1; transform:scale(1.08); }
+  45%     { transform:scale(1); opacity:1; }
+  51%     { opacity:1; transform:scale(1); }
+  53%     { opacity:0; transform:scale(0); }
+  100%    { opacity:0; transform:scale(0); }
+}
+@keyframes e_ch2 {
+  0%,40%  { opacity:0; transform:scale(0); }
+  44%     { opacity:1; transform:scale(1.08); }
+  46%     { transform:scale(1); opacity:1; }
+  52%     { opacity:1; transform:scale(1); }
+  54.5%   { opacity:0; transform:scale(0); }
+  100%    { opacity:0; transform:scale(0); }
+}
+@keyframes e_ch3 {
+  0%,41%  { opacity:0; transform:scale(0); }
+  45%     { opacity:1; transform:scale(1.08); }
+  47%     { transform:scale(1); opacity:1; }
+  52.5%   { opacity:1; transform:scale(1); }
+  55%     { opacity:0; transform:scale(0); }
+  100%    { opacity:0; transform:scale(0); }
+}
+@keyframes e_ch4 {
+  0%,42%  { opacity:0; transform:scale(0); }
+  46%     { opacity:1; transform:scale(1.08); }
+  48%     { transform:scale(1); opacity:1; }
+  53%     { opacity:1; transform:scale(1); }
+  55.5%   { opacity:0; transform:scale(0); }
+  100%    { opacity:0; transform:scale(0); }
+}
+@keyframes e_ch5 {
+  0%,43%  { opacity:0; transform:scale(0); }
+  47%     { opacity:1; transform:scale(1.08); }
+  49%     { transform:scale(1); opacity:1; }
+  53.5%   { opacity:1; transform:scale(1); }
+  56%     { opacity:0; transform:scale(0); }
+  100%    { opacity:0; transform:scale(0); }
+}
+
+/* S4: 53–79% */
+@keyframes e_vlbl { 0%,52%{opacity:0;transform:translateY(20px);} 56%{opacity:1;transform:translateY(0);} 76%{opacity:1;} 79%{opacity:0;transform:translateY(-10px);} 100%{opacity:0;} }
+@keyframes e_m1   { 0%,53%{opacity:0;transform:translateY(24px) scale(0.97);} 57%{opacity:1;transform:translateY(0) scale(1);} 76%{opacity:1;} 79%{opacity:0;transform:translateY(-10px);} 100%{opacity:0;} }
+@keyframes e_m2   { 0%,54.5%{opacity:0;transform:translateY(24px) scale(0.97);} 58.5%{opacity:1;transform:translateY(0) scale(1);} 76.5%{opacity:1;} 79.5%{opacity:0;transform:translateY(-10px);} 100%{opacity:0;} }
+@keyframes e_m3   { 0%,56%{opacity:0;transform:translateY(24px) scale(0.97);} 60%{opacity:1;transform:translateY(0) scale(1);} 77%{opacity:1;} 80%{opacity:0;transform:translateY(-10px);} 100%{opacity:0;} }
+
+/* S5: 78–90% */
+@keyframes e_plbl { 0%,75%{opacity:0;transform:translateY(20px);} 78%{opacity:1;transform:translateY(0);} 87%{opacity:1;} 90%{opacity:0;transform:translateY(-10px);} 100%{opacity:0;} }
+@keyframes e_p1   { 0%,76%{opacity:0;transform:translateY(20px);} 79%{opacity:1;transform:translateY(0);} 87%{opacity:1;} 90%{opacity:0;transform:translateY(-10px);} 100%{opacity:0;} }
+@keyframes e_p2   { 0%,77%{opacity:0;transform:translateY(20px);} 80%{opacity:1;transform:translateY(0);} 87%{opacity:1;} 90%{opacity:0;} 100%{opacity:0;} }
+@keyframes e_p3   { 0%,78%{opacity:0;transform:translateY(20px);} 81%{opacity:1;transform:translateY(0);} 87%{opacity:1;} 90.5%{opacity:0;} 100%{opacity:0;} }
+@keyframes e_p4   { 0%,79%{opacity:0;transform:translateY(20px);} 82%{opacity:1;transform:translateY(0);} 87%{opacity:1;} 91%{opacity:0;} 100%{opacity:0;} }
+
+/* S6: 89–100% */
+@keyframes e_s1  { 0%,88%{opacity:0;transform:translateY(20px);} 91%{opacity:1;transform:translateY(0);} 98%{opacity:1;} 100%{opacity:0;} }
+@keyframes e_s2  { 0%,88.7%{opacity:0;transform:translateY(20px);} 91.7%{opacity:1;transform:translateY(0);} 98%{opacity:1;} 100%{opacity:0;} }
+@keyframes e_s3  { 0%,89.4%{opacity:0;transform:translateY(20px);} 92.4%{opacity:1;transform:translateY(0);} 98%{opacity:1;} 100%{opacity:0;} }
+@keyframes e_s4  { 0%,90%{opacity:0;transform:translateY(20px);} 93%{opacity:1;transform:translateY(0);} 98%{opacity:1;} 100%{opacity:0;} }
+@keyframes e_cta { 0%,91%{opacity:0;transform:translateY(20px);} 94%{opacity:1;transform:translateY(0);} 98%{opacity:1;} 100%{opacity:0;} }
+
+/* ── APPLY ANIMATIONS ── */
+/* S2 */
+.stmt-eye { font-size:clamp(10px,1.1vw,13px);font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--o);margin-bottom:18px; opacity:0; animation:e_eye 18s ease infinite; }
+.stmt-h   { font-size:clamp(28px,5vw,68px);font-weight:900;letter-spacing:-0.04em;line-height:1.05;text-align:center; opacity:0; animation:e_h 18s ease infinite; }
+.stmt-h em { font-style:normal;color:var(--o); }
+.stmt-sub { font-size:clamp(13px,1.5vw,18px);color:rgba(255,255,255,0.4);margin-top:18px;line-height:1.65;text-align:center;max-width:580px; opacity:0; animation:e_sub 18s ease infinite; }
+
+/* S3 */
+.clbl  { font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:28px; opacity:0; animation:e_clbl 18s ease infinite; }
+.crow  { display:flex;gap:clamp(12px,2vw,24px);align-items:flex-end; }
+.cchip { display:flex;flex-direction:column;align-items:center;gap:10px; opacity:0; will-change:transform,opacity; }
+.cchip.ch1 { animation:e_ch1 18s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.cchip.ch2 { animation:e_ch2 18s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.cchip.ch3 { animation:e_ch3 18s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.cchip.ch4 { animation:e_ch4 18s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.cchip.ch5 { animation:e_ch5 18s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.cc { border-radius:50%; }
+.cc1 { width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px);background:var(--o); }
+.cc2 { width:clamp(58px,7.5vw,100px);height:clamp(58px,7.5vw,100px);background:var(--g); }
+.cc3 { width:clamp(64px,8.5vw,110px);height:clamp(64px,8.5vw,110px);background:var(--y); }
+.cc4 { width:clamp(48px,6vw,80px);height:clamp(48px,6vw,80px);background:var(--navy);border:2px solid rgba(255,255,255,0.2); }
+.cc5 { width:clamp(42px,5.5vw,70px);height:clamp(42px,5.5vw,70px);background:#fff; }
+.cname { font-size:clamp(8px,0.9vw,11px);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.3); }
+.chex  { font-size:clamp(9px,1vw,12px);font-weight:700;font-family:monospace;color:rgba(255,255,255,0.5); }
+
+/* S4 */
+.var-label { font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:24px; opacity:0; animation:e_vlbl 18s ease infinite; }
+.var-row { display:flex;gap:16px;align-items:flex-start;width:92vw;max-width:1100px; }
+.mockup { flex:1;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.1); opacity:0; }
+.m1 { animation:e_m1 18s ease infinite; }
+.m2 { animation:e_m2 18s ease infinite; }
+.m3 { animation:e_m3 18s ease infinite; }
+.mock-bar { background:#1a1a2a;padding:8px 12px;display:flex;align-items:center;gap:5px;border-bottom:1px solid rgba(255,255,255,0.06); }
+.dot { width:7px;height:7px;border-radius:50%; }
+.mock-url { flex:1;height:14px;background:rgba(255,255,255,0.06);border-radius:4px;margin-left:8px; }
+.mock-frame { width:100%;border:none;display:block;pointer-events:none; }
+.mock-tag { font-size:clamp(9px,1vw,12px);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:10px;text-align:center; }
+
+/* S5 */
+.pgrid { display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:860px;width:90vw; }
+.pcard { background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:clamp(16px,2vw,24px); opacity:0; }
+.pcard:nth-child(1) { border-top:2px solid var(--o); animation:e_p1 18s ease infinite; }
+.pcard:nth-child(2) { border-top:2px solid var(--g); animation:e_p2 18s ease infinite; }
+.pcard:nth-child(3) { border-top:2px solid var(--y); animation:e_p3 18s ease infinite; }
+.pcard:nth-child(4) { border-top:2px solid rgba(255,255,255,0.25); animation:e_p4 18s ease infinite; }
+.pn { font-size:9px;font-weight:700;letter-spacing:0.14em;color:rgba(255,255,255,0.22);font-family:monospace;margin-bottom:7px; }
+.pt { font-size:clamp(12px,1.3vw,15px);font-weight:800;margin-bottom:5px; }
+.pb { font-size:clamp(9px,1vw,12px);color:rgba(255,255,255,0.4);line-height:1.5; }
+.plbl { font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:20px; opacity:0; animation:e_plbl 18s ease infinite; }
+
+/* S6 */
+.srow  { display:flex;gap:clamp(28px,5vw,64px); }
+.sitem { text-align:center; opacity:0; }
+.sitem:nth-child(1) { animation:e_s1 18s ease infinite; }
+.sitem:nth-child(2) { animation:e_s2 18s ease infinite; }
+.sitem:nth-child(3) { animation:e_s3 18s ease infinite; }
+.sitem:nth-child(4) { animation:e_s4 18s ease infinite; }
+.sn { font-size:clamp(32px,5vw,60px);font-weight:900;letter-spacing:-0.05em;line-height:1; }
+.sl { font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:5px; }
+.cta-wrap { text-align:center;margin-top:8px; opacity:0; animation:e_cta 18s ease infinite; }
+.cta-url  { font-size:clamp(13px,1.6vw,20px);font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:0.04em; }
+.cta-url b { color:var(--o);font-weight:900; }
+.cta-btn  { display:inline-block;margin-top:12px;background:var(--o);color:#fff;font-size:clamp(11px,1.2vw,15px);font-weight:700;padding:11px 34px;border-radius:40px;letter-spacing:0.06em;text-transform:uppercase; }
+
+/* ── CORNER + PROGRESS ── */
+.corner { position:absolute;bottom:24px;left:28px;z-index:30;display:flex;align-items:center;gap:8px;opacity:0;animation:cornerF 18s ease infinite; }
+@keyframes cornerF { 0%,4%{opacity:0;} 8%{opacity:1;} 98%{opacity:1;} 100%{opacity:0;} }
+.cdots { display:flex;gap:3px; }
+.cd { width:5px;height:5px;border-radius:50%; }
+.cwm { font-size:11px;font-weight:800;color:rgba(255,255,255,0.25);letter-spacing:-0.01em; }
+
+.progress { position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(255,255,255,0.05);z-index:30; }
+.pfill { height:100%;background:linear-gradient(90deg,var(--o),var(--y));animation:pf 18s linear infinite; }
+@keyframes pf { from{width:0%} to{width:100%} }
+@keyframes promptPulse { 0%,100%{opacity:0.7;} 50%{opacity:1;} }
+
+/* ── EQUALIZER BARS ── */
+.eq {
+  position:absolute; bottom:12px; right:20px; z-index:30;
+  display:flex; align-items:flex-end; gap:3px;
+  opacity:0; animation:eqFade 18s ease infinite;
+}
+@keyframes eqFade { 0%,3%{opacity:0;} 8%{opacity:1;} 98%{opacity:1;} 100%{opacity:0;} }
+
+.eq-bar {
+  width: 3px; border-radius: 2px;
+  background: linear-gradient(to top, var(--o), var(--y));
+  opacity: 0.7;
+}
+.eq-bar:nth-child(1) { animation: eq1 0.4s ease-in-out infinite alternate; }
+.eq-bar:nth-child(2) { animation: eq2 0.6s ease-in-out infinite alternate; }
+.eq-bar:nth-child(3) { animation: eq3 0.3s ease-in-out infinite alternate; }
+.eq-bar:nth-child(4) { animation: eq4 0.5s ease-in-out infinite alternate; }
+.eq-bar:nth-child(5) { animation: eq5 0.45s ease-in-out infinite alternate; }
+.eq-bar:nth-child(6) { animation: eq6 0.35s ease-in-out infinite alternate; }
+.eq-bar:nth-child(7) { animation: eq7 0.55s ease-in-out infinite alternate; }
+
+@keyframes eq1 { from{height:4px;} to{height:18px;} }
+@keyframes eq2 { from{height:10px;} to{height:26px;} }
+@keyframes eq3 { from{height:6px;} to{height:22px;} }
+@keyframes eq4 { from{height:14px;} to{height:30px;} }
+@keyframes eq5 { from{height:8px;} to{height:20px;} }
+@keyframes eq6 { from{height:12px;} to{height:24px;} }
+@keyframes eq7 { from{height:5px;} to{height:16px;} }
+
+
+/* scene-transition flash */
+.scene-flash {
+  position:absolute; inset:0; z-index:25;
+  background:#fff; pointer-events:none;
+  animation:flash 18s linear infinite;
+}
+@keyframes flash {
+  0%,21%,22.5%,38%,39.5%,52%,53.5%,77%,78.5%,89%,90.5%,99%,100% { opacity:0; }
+  22%,39%,53%,78%,90% { opacity:0.04; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="blob bl1"></div>
+  <div class="blob bl2"></div>
+  <div class="blob bl3"></div>
+
+  <!-- ══ S1: LOGO ══ -->
+  <div class="scene s1">
+    <svg class="logo-svg" viewBox="0 0 294.4 74.14" xmlns="http://www.w3.org/2000/svg">
+      <g class="ao"><path fill="#F7991C" d="M37.53,24.59c-0.84,0.09-1.71-0.24-2.28-0.93L19.21,4.29c-0.92-1.11-0.77-2.76,0.35-3.68c1.11-0.92,2.76-0.77,3.68,0.35l16.03,19.37c0.92,1.11,0.77,2.76-0.35,3.68C38.51,24.35,38.02,24.54,37.53,24.59z"/></g>
+      <g class="ag"><path fill="#51B048" d="M62.18,18.15c-0.02,0-0.03,0-0.05,0c-1.45-0.03-2.59-1.22-2.57-2.67l0.22-11.57c0.03-1.45,1.24-2.57,2.67-2.57c1.45,0.03,2.59,1.22,2.57,2.67L64.8,15.59C64.77,17.02,63.61,18.15,62.18,18.15z"/></g>
+      <g class="ays"><path fill="#FDDB00" d="M87.67,25.12c-0.6,0-1.2-0.2-1.69-0.62c-1.1-0.93-1.24-2.59-0.31-3.69L97.34,7.04c0.93-1.1,2.59-1.24,3.69-0.31c1.1,0.93,1.24,2.59,0.31,3.69L89.66,24.2C89.15,24.81,88.41,25.12,87.67,25.12z"/></g>
+      <g class="awp"><path fill="#fff" d="M69.55,50.82l-5.24,14.18h-5.58l-6.06-18.17l-6.06,18.17h-5.58l-8.94-24.52h6.11l5.77,17.79l6.01-17.79h5.53l6.01,17.84l2.98-8.75c1.11-3.65,1.78-6.44,1.25-9.09h5.53C71.86,43.37,71.04,46.59,69.55,50.82z"/><path fill="#fff" d="M101.09,52.75c0,7.31-5.19,12.84-12.07,12.84c-3.65,0-6.68-1.68-8.66-4.38v12.93h-5.38V40.49h5.38v3.8c1.97-2.69,5-4.38,8.66-4.38C95.9,39.91,101.09,45.44,101.09,52.75z M95.51,52.75c0-4.33-3.22-7.64-7.55-7.64c-4.33,0-7.6,3.32-7.6,7.64c0,4.33,3.27,7.64,7.6,7.64C92.29,60.39,95.51,57.07,95.51,52.75z"/></g>
+      <g class="acr"><path fill="#fff" d="M112.53,52.75c0-7.31,5.63-12.84,13.13-12.84c6.4,0,11.44,4.04,12.74,9.81h-5.72c-1.15-2.74-3.8-4.62-7.02-4.62c-4.33,0-7.6,3.32-7.6,7.64c0,4.33,3.27,7.64,7.6,7.64c3.22,0,5.87-1.88,7.02-4.62h5.72c-1.3,5.77-6.35,9.81-12.74,9.81C118.15,65.58,112.53,60.06,112.53,52.75z"/><path fill="#fff" d="M155.51,40.1v5.53c-5.19,0-8.22,2.93-8.22,7.45v11.92h-5.38V40.49h5.38v4.09C149.21,41.78,152.05,40.1,155.51,40.1z"/><path fill="#fff" d="M182.48,54.81h-20.29c0.77,3.56,3.7,5.91,7.55,5.91c2.84,0,5.29-1.3,6.54-3.17h5.96c-1.97,4.81-6.78,8.03-12.6,8.03c-7.6,0-13.22-5.53-13.22-12.84s5.63-12.84,13.08-12.84c7.5,0,13.13,5.53,13.13,12.89C182.63,53.32,182.58,54.24,182.48,54.81z M162.24,50.39h14.57c-0.87-3.37-3.75-5.63-7.31-5.63S163.15,47.03,162.24,50.39z"/><path fill="#fff" d="M213.97,59.82v5.19h-1.54c-3.46,0-5.63-1.44-6.3-4.13c-1.97,2.88-5.1,4.71-8.85,4.71c-6.92,0-12.07-5.53-12.07-12.84s5.14-12.84,12.07-12.84c3.61,0,6.63,1.68,8.61,4.38v-3.8h5.38v17.07c0,1.39,0.82,2.26,2.26,2.26H213.97z M205.9,52.75c0-4.33-3.22-7.64-7.55-7.64c-4.38,0-7.6,3.32-7.6,7.64c0,4.33,3.22,7.64,7.6,7.64C202.67,60.39,205.9,57.07,205.9,52.75z"/><path fill="#fff" d="M224.36,45.39v11.2c0,2.16,1.35,3.46,3.61,3.46h2.45v4.95h-3.22c-5.34,0-8.22-2.69-8.22-7.55V45.39h-4.14v-4.9h2.5c1.25,0,1.92-0.67,1.92-1.92v-4.71h5.1v6.64h6.06v4.9H224.36z"/><path fill="#fff" d="M233.49,32.94c0-1.97,1.49-3.41,3.41-3.41c1.97,0,3.46,1.44,3.46,3.41c0,1.92-1.49,3.41-3.46,3.41C234.98,36.35,233.49,34.86,233.49,32.94z M234.21,40.49h5.38v24.52h-5.38V40.49z"/><path fill="#fff" d="M264.79,50.73l-6.11,14.28h-5.63l-10.43-24.52h6.15l7.16,17.93l3.65-8.85c1.39-3.61,1.92-6.54,1.39-9.09h5.53C267.1,43.28,266.52,46.64,264.79,50.73z"/><path fill="#fff" d="M294.26,54.81h-20.29c0.77,3.56,3.7,5.91,7.55,5.91c2.84,0,5.29-1.3,6.54-3.17h5.96c-1.97,4.81-6.78,8.03-12.6,8.03c-7.6,0-13.22-5.53-13.22-12.84s5.63-12.84,13.08-12.84c7.5,0,13.13,5.53,13.13,12.89C294.4,53.32,294.36,54.24,294.26,54.81z M274.02,50.39h14.57c-0.87-3.37-3.75-5.63-7.31-5.63S274.93,47.03,274.02,50.39z"/></g>
+    </svg>
+    <div class="atg">WordPress Agency for Marketing Teams</div>
+  </div>
+
+  <!-- ══ S2: STATEMENT ══ -->
+  <div class="scene s2">
+    <div style="text-align:center;padding:0 40px;">
+      <div class="stmt-eye">WP Creative · Est. 2012 · Sydney, AU</div>
+      <div class="stmt-h">Your website is a<br><em>growth engine.</em></div>
+      <div class="stmt-sub">We help marketing teams move faster, execute better, and turn their website into real revenue.</div>
+    </div>
+  </div>
+
+  <!-- ══ S3: COLOURS ══ -->
+  <div class="scene s3">
+    <div class="clbl">Colour System</div>
+    <div class="crow">
+      <div class="cchip ch1"><div class="cc cc1"></div><div class="cname">Energy Orange</div><div class="chex">#F7991C</div></div>
+      <div class="cchip ch2"><div class="cc cc2"></div><div class="cname">Growth Green</div><div class="chex">#51B048</div></div>
+      <div class="cchip ch3"><div class="cc cc3"></div><div class="cname">Signal Yellow</div><div class="chex">#FDDB00</div></div>
+      <div class="cchip ch4"><div class="cc cc4"></div><div class="cname">Obsidian</div><div class="chex">#09102E</div></div>
+      <div class="cchip ch5"><div class="cc cc5"></div><div class="cname">Pure White</div><div class="chex">#FFFFFF</div></div>
+    </div>
+  </div>
+
+  <!-- ══ S4: VARIATIONS ══ -->
+  <div class="scene s4" style="flex-direction:column;">
+    <div class="var-label">Brand Variations</div>
+    <div class="var-row">
+      <!-- V1: Dark Animated -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0;">
+        <div class="mockup m1">
+          <div class="mock-bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#ffbd2e"></div><div class="dot" style="background:#28c940"></div><div class="mock-url"></div></div>
+          <div style="background:#09102E;height:260px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;">
+            <!-- ambient glow -->
+            <div style="position:absolute;width:180px;height:180px;background:#F7991C;filter:blur(60px);opacity:0.07;top:-40px;left:-20px;border-radius:50%;"></div>
+            <div style="position:absolute;width:140px;height:140px;background:#51B048;filter:blur(50px);opacity:0.05;bottom:-20px;right:0;border-radius:50%;"></div>
+            <!-- accent marks -->
+            <div style="position:relative;z-index:2;display:flex;gap:5px;margin-bottom:4px;">
+              <div style="width:16px;height:2px;background:#F7991C;transform:rotate(-35deg);border-radius:2px;"></div>
+              <div style="width:3px;height:10px;background:#51B048;border-radius:2px;margin-top:-2px;"></div>
+              <div style="width:14px;height:2px;background:#FDDB00;transform:rotate(35deg);border-radius:2px;"></div>
+            </div>
+            <!-- wordmark -->
+            <div style="position:relative;z-index:2;font-family:Inter,sans-serif;font-weight:900;font-size:22px;letter-spacing:-0.03em;color:#fff;">wp creative</div>
+            <div style="position:relative;z-index:2;font-size:8px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-top:2px;">WordPress Agency for Marketing Teams</div>
+            <!-- mini colour chips -->
+            <div style="position:relative;z-index:2;display:flex;gap:5px;margin-top:12px;">
+              <div style="width:14px;height:14px;border-radius:50%;background:#F7991C;"></div>
+              <div style="width:14px;height:14px;border-radius:50%;background:#51B048;"></div>
+              <div style="width:14px;height:14px;border-radius:50%;background:#FDDB00;"></div>
+            </div>
+            <!-- wave -->
+            <div style="position:absolute;bottom:0;left:0;right:0;height:20px;background:linear-gradient(90deg,rgba(247,153,28,0.15),rgba(81,176,72,0.1),rgba(253,219,0,0.12));border-radius:40% 40% 0 0;"></div>
+          </div>
+        </div>
+        <div class="mock-tag">🌑 Dark Animated</div>
+      </div>
+
+      <!-- V2: Bento Grid -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0;">
+        <div class="mockup m2">
+          <div class="mock-bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#ffbd2e"></div><div class="dot" style="background:#28c940"></div><div class="mock-url"></div></div>
+          <div style="background:#09102E;height:260px;padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:5px;">
+            <div style="grid-column:span 2;background:#F7991C;border-radius:8px;display:flex;align-items:center;justify-content:center;"><span style="font-family:Inter,sans-serif;font-size:11px;font-weight:900;color:#fff;letter-spacing:-0.02em;">wp creative</span></div>
+            <div style="background:#51B048;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;"><span style="font-size:16px;font-weight:900;color:#fff;font-family:Inter,sans-serif;">1.2k</span><span style="font-size:7px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:0.08em;text-transform:uppercase;">Projects</span></div>
+            <div style="background:#FDDB00;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;"><span style="font-size:18px;font-weight:900;color:#111;font-family:Inter,sans-serif;letter-spacing:-0.03em;">Aa</span><span style="font-size:6px;font-weight:800;color:rgba(0,0,0,0.5);letter-spacing:0.12em;text-transform:uppercase;">Inter</span></div>
+            <div style="background:#0d1538;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:900;color:#FDDB00;font-family:Inter,sans-serif;">12+</span><span style="font-size:6px;font-weight:700;color:rgba(255,255,255,0.3);letter-spacing:0.1em;text-transform:uppercase;">Years</span></div>
+            <div style="background:#111c42;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;">
+              <div style="display:flex;gap:3px;"><div style="width:6px;height:6px;border-radius:50%;background:#F7991C;"></div><div style="width:6px;height:6px;border-radius:50%;background:#51B048;"></div><div style="width:6px;height:6px;border-radius:50%;background:#FDDB00;"></div></div>
+              <span style="font-size:6px;font-weight:700;color:rgba(255,255,255,0.25);letter-spacing:0.1em;text-transform:uppercase;">Brand Mark</span>
+            </div>
+            <div style="background:linear-gradient(135deg,#1a0e08,#09102E);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:6px;"><span style="font-size:8px;font-weight:700;color:rgba(255,255,255,0.5);text-align:center;line-height:1.4;">"Not an agency.<br>A growth partner."</span></div>
+          </div>
+        </div>
+        <div class="mock-tag">⬛ Bento Grid</div>
+      </div>
+
+      <!-- V3: Light Brand -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0;">
+        <div class="mockup m3">
+          <div class="mock-bar" style="background:#f0ede8;border-bottom:1px solid rgba(0,0,0,0.08);"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#ffbd2e"></div><div class="dot" style="background:#28c940"></div><div class="mock-url" style="background:rgba(0,0,0,0.08);"></div></div>
+          <div style="background:#ffffff;height:260px;display:flex;flex-direction:column;overflow:hidden;">
+            <!-- header dark with logo -->
+            <div style="background:#09102E;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1.2;">
+              <div style="display:flex;gap:4px;"><div style="width:12px;height:1.5px;background:#F7991C;transform:rotate(-35deg);border-radius:2px;"></div><div style="width:2px;height:8px;background:#51B048;border-radius:2px;margin-top:-2px;"></div><div style="width:10px;height:1.5px;background:#FDDB00;transform:rotate(35deg);border-radius:2px;"></div></div>
+              <div style="font-family:Inter,sans-serif;font-size:14px;font-weight:900;color:#fff;letter-spacing:-0.02em;">wp creative</div>
+              <div style="font-size:6px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.25);">WordPress Agency</div>
+            </div>
+            <!-- colour strip -->
+            <div style="display:flex;height:14px;">
+              <div style="flex:1;background:#F7991C;"></div>
+              <div style="flex:1;background:#51B048;"></div>
+              <div style="flex:1;background:#FDDB00;"></div>
+              <div style="flex:1;background:#09102E;"></div>
+              <div style="flex:1;background:#fff;border:1px solid rgba(0,0,0,0.08);"></div>
+            </div>
+            <!-- mini bento light -->
+            <div style="flex:2;padding:8px;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:5px;background:#fff;">
+              <div style="background:#F7991C;border-radius:6px;display:flex;align-items:center;justify-content:center;"><span style="font-family:Inter,sans-serif;font-size:10px;font-weight:900;color:#fff;letter-spacing:-0.02em;">wp creative</span></div>
+              <div style="background:#f5f5f5;border-radius:6px;display:flex;align-items:center;justify-content:center;"><span style="font-size:18px;font-weight:900;color:#09102E;font-family:Inter,sans-serif;">Aa</span></div>
+              <div style="background:#E8F5E7;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;"><span style="font-size:12px;font-weight:900;color:#51B048;font-family:Inter,sans-serif;">1.2k</span><span style="font-size:6px;color:rgba(0,0,0,0.4);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Projects</span></div>
+              <div style="background:#FFFBCC;border-radius:6px;display:flex;align-items:center;justify-content:center;"><span style="font-size:9px;font-weight:700;color:#09102E;font-family:Inter,sans-serif;letter-spacing:-0.01em;">Marketechs™</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-tag">🤍 Light Brand</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S5: PILLARS ══ -->
+  <div class="scene s5" style="flex-direction:column;">
+    <div class="plbl">Brand Pillars</div>
+    <div class="pgrid">
+      <div class="pcard"><div class="pn">01</div><div class="pt">Commercial First</div><div class="pb">Every decision maps to ARR, retention, or leverage.</div></div>
+      <div class="pcard"><div class="pn">02</div><div class="pt">Senior Only</div><div class="pb">No juniors. No outsourcing. No exceptions.</div></div>
+      <div class="pcard"><div class="pn">03</div><div class="pt">Marketechs™</div><div class="pb">Marketing strategy meets technical execution.</div></div>
+      <div class="pcard"><div class="pn">04</div><div class="pt">100% In-House</div><div class="pb">Your team. Your brand. Always.</div></div>
+    </div>
+  </div>
+
+  <!-- ══ S6: STATS + CTA ══ -->
+  <div class="scene s6" style="flex-direction:column;gap:40px;">
+    <div class="srow">
+      <div class="sitem"><div class="sn" style="color:var(--o);">1,200+</div><div class="sl">Projects</div></div>
+      <div class="sitem"><div class="sn" style="color:var(--g);">12+</div><div class="sl">Years</div></div>
+      <div class="sitem"><div class="sn" style="color:var(--y);">100+</div><div class="sl">5-Star Reviews</div></div>
+      <div class="sitem"><div class="sn" style="color:#fff;">100%</div><div class="sl">In-House</div></div>
+    </div>
+    <div class="cta-wrap">
+      <div class="cta-url"><b>wp</b>creative.com.au</div>
+      <div class="cta-btn">Start a project →</div>
+    </div>
+  </div>
+
+  <!-- Tap to hear sound — hides after first click -->
+  <div id="audioPrompt" style="
+    position:absolute; bottom:48px; left:50%; transform:translateX(-50%);
+    z-index:50; background:rgba(247,153,28,0.15);
+    border:1px solid rgba(247,153,28,0.4); border-radius:20px;
+    padding:6px 18px; font-size:11px; font-weight:700;
+    letter-spacing:0.1em; text-transform:uppercase;
+    color:rgba(247,153,28,0.9); white-space:nowrap;
+    cursor:pointer; backdrop-filter:blur(8px);
+    animation:promptPulse 2s ease-in-out infinite;
+  ">♪ Tap anywhere for sound</div>
+
+  <!-- Equalizer bars -->
+  <div class="eq">
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+  </div>
+
+  <!-- Scene transition flash -->
+  <div class="scene-flash"></div>
+
+  <!-- Corner + Progress -->
+  <div class="corner">
+    <div class="cdots"><div class="cd" style="background:var(--o);"></div><div class="cd" style="background:var(--g);"></div><div class="cd" style="background:var(--y);"></div></div>
+    <div class="cwm">wp creative</div>
+  </div>
+  <div class="progress"><div class="pfill"></div></div>
+
+</div>
+
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+// ── BACKGROUND MUSIC ──
+(function(){
+  const audio = document.getElementById('bgMusic');
+  let played = false;
+
+  function playMusic() {
+    if (played) return;
+    played = true;
+    audio.volume = 0;
+    audio.play().then(() => {
+      // Fade in over 2s
+      let vol = 0;
+      const fade = setInterval(() => {
+        vol = Math.min(1, vol + 0.02);
+        audio.volume = vol;
+        if (vol >= 1) clearInterval(fade);
+      }, 40);
+    }).catch(() => {});
+    const p = document.getElementById('audioPrompt');
+    if (p) { p.style.transition = 'opacity 0.5s'; p.style.opacity = '0'; setTimeout(() => p.remove(), 500); }
+  }
+
+  // Try autoplay immediately
+  audio.play().then(() => {
+    played = true;
+    audio.volume = 0;
+    let vol = 0;
+    const fade = setInterval(() => {
+      vol = Math.min(1, vol + 0.02);
+      audio.volume = vol;
+      if (vol >= 1) clearInterval(fade);
+    }, 40);
+    const p = document.getElementById('audioPrompt');
+    if (p) p.remove();
+  }).catch(() => {
+    // Blocked — wait for user gesture
+    ['click','touchstart','keydown','pointerdown'].forEach(ev =>
+      document.addEventListener(ev, playMusic, { once: true })
+    );
+  });
+
+  // end
+  if (false) { let ctx, started = false;
+
+  function start() {
+    if (started) return;
+    started = true;
+    const now = ctx.currentTime;
+    const BPM = 120, beat = 60 / BPM; // 0.5s per beat
+
+    // ── MASTER + COMPRESSOR ──
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 8;
+    comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0, now);
+    master.gain.linearRampToValueAtTime(0.72, now + 2.5);
+    comp.connect(master); master.connect(ctx.destination);
+
+    // ── REVERB (plate-style) ──
+    function mkReverb(dur, decay) {
+      const cv = ctx.createConvolver();
+      const sr = ctx.sampleRate, len = Math.floor(sr * dur);
+      const buf = ctx.createBuffer(2, len, sr);
+      for (let c = 0; c < 2; c++) {
+        const d = buf.getChannelData(c);
+        for (let i = 0; i < len; i++)
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+      }
+      cv.buffer = buf; return cv;
+    }
+    const rev = mkReverb(2.5, 2);
+    const revG = ctx.createGain(); revG.gain.value = 0.3;
+    rev.connect(revG); revG.connect(comp);
+
+    const dryRev = mkReverb(1.2, 3);
+    const dryRevG = ctx.createGain(); dryRevG.gain.value = 0.15;
+    dryRev.connect(dryRevG); dryRevG.connect(comp);
+
+    // ── NOISE BUFFER (shared) ──
+    const noiseDur = 2;
+    const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * noiseDur, ctx.sampleRate);
+    const nd = noiseBuf.getChannelData(0);
+    for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+
+    // ── KICK DRUM ──
+    function kick(t, vol = 0.9) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(180, t);
+      o.frequency.exponentialRampToValueAtTime(45, t + 0.08);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      o.connect(g); g.connect(comp);
+      o.start(t); o.stop(t + 0.32);
+      // click transient
+      const n = ctx.createBufferSource(), ng = ctx.createGain();
+      const nf = ctx.createBiquadFilter();
+      n.buffer = noiseBuf; nf.type = 'lowpass'; nf.frequency.value = 200;
+      ng.gain.setValueAtTime(0.35, t);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.02);
+      n.connect(nf); nf.connect(ng); ng.connect(comp);
+      n.start(t); n.stop(t + 0.03);
+    }
+
+    // ── SNARE ──
+    function snare(t, vol = 0.45) {
+      const n = ctx.createBufferSource(), ng = ctx.createGain();
+      const bf = ctx.createBiquadFilter(), hf = ctx.createBiquadFilter();
+      n.buffer = noiseBuf;
+      bf.type = 'bandpass'; bf.frequency.value = 2400; bf.Q.value = 0.6;
+      hf.type = 'highpass'; hf.frequency.value = 1200;
+      ng.gain.setValueAtTime(vol, t);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      n.connect(bf); bf.connect(hf); hf.connect(ng); ng.connect(comp);
+      ng.connect(dryRevG);
+      n.start(t); n.stop(t + 0.22);
+      // tone body
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = 220;
+      og.gain.setValueAtTime(0.12, t);
+      og.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      o.connect(og); og.connect(comp);
+      o.start(t); o.stop(t + 0.08);
+    }
+
+    // ── HI-HAT ──
+    function hihat(t, vol = 0.08, open = false) {
+      const n = ctx.createBufferSource(), ng = ctx.createGain();
+      const hf = ctx.createBiquadFilter();
+      n.buffer = noiseBuf;
+      hf.type = 'highpass'; hf.frequency.value = 9000;
+      const dur = open ? 0.18 : 0.05;
+      ng.gain.setValueAtTime(vol, t);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      n.connect(hf); hf.connect(ng); ng.connect(comp);
+      n.start(t); n.stop(t + dur + 0.01);
+    }
+
+    // ── BASS LINE ──
+    // Chord roots: Em C G D (each bar = 4 beats = 2s)
+    const bassRoots = [41.2, 65.41, 49.0, 73.42]; // E1 C2 G1 D2
+    function bassNote(t, freq, dur) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      const f = ctx.createBiquadFilter();
+      o.type = 'sine';
+      o.frequency.value = freq;
+      f.type = 'lowpass'; f.frequency.value = 180;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.55, t + 0.015);
+      g.gain.setValueAtTime(0.55, t + dur - 0.05);
+      g.gain.linearRampToValueAtTime(0, t + dur);
+      o.connect(f); f.connect(g); g.connect(comp);
+      o.start(t); o.stop(t + dur + 0.01);
+    }
+
+    // ── CHORD PADS ──
+    // Em: E2 B2 G3  |  C: C3 E3 G3  |  G: G2 D3 B3  |  D: D3 A3 F#4
+    const chords = [
+      [82.41, 123.47, 196],
+      [130.81, 164.81, 196],
+      [98, 146.83, 246.94],
+      [146.83, 220, 369.99]
+    ];
+    function padChord(t, freqs, dur) {
+      freqs.forEach((freq, idx) => {
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+        const g = ctx.createGain(), lp = ctx.createBiquadFilter();
+        o1.type = 'triangle'; o2.type = 'sine';
+        o1.frequency.value = freq; o2.frequency.value = freq * 1.004;
+        lp.type = 'lowpass'; lp.frequency.value = 1200;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.06 - idx * 0.01, t + 0.4);
+        g.gain.setValueAtTime(0.06 - idx * 0.01, t + dur - 0.3);
+        g.gain.linearRampToValueAtTime(0, t + dur);
+        o1.connect(lp); o2.connect(lp); lp.connect(g);
+        g.connect(rev); g.connect(comp);
+        o1.start(t); o2.start(t); o1.stop(t + dur); o2.stop(t + dur);
+      });
+    }
+
+    // ── LEAD MELODY (pentatonic Em: E4 G4 A4 B4 D5) ──
+    const lead = [329.63, 392, 440, 493.88, 587.33];
+    const melodyPat = [0,2,1,3,2,4,3,2,1,0,2,1,3,4,3,2]; // indices into lead[]
+    function playMelody(startT) {
+      melodyPat.forEach((idx, i) => {
+        const t = startT + i * beat * 0.5;
+        const freq = lead[idx];
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.07, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + beat * 0.45);
+        o.connect(g); g.connect(rev); g.connect(comp);
+        o.start(t); o.stop(t + beat * 0.5);
+      });
+    }
+
+    // ── SCHEDULE 60 BARS ──
+    const bars = 60;
+    for (let bar = 0; bar < bars; bar++) {
+      const barT = now + bar * beat * 4;
+      const chord = bar % 4;
+
+      // Kick: beats 1 & 3
+      kick(barT);
+      kick(barT + beat * 2);
+
+      // Snare: beats 2 & 4
+      snare(barT + beat);
+      snare(barT + beat * 3);
+
+      // Hi-hats: every 8th note, open on beat 3-and
+      for (let h = 0; h < 8; h++) {
+        hihat(barT + h * beat * 0.5, h % 2 === 0 ? 0.09 : 0.05, h === 5);
+      }
+
+      // Bass: follows chord root, quarter notes
+      for (let q = 0; q < 4; q++)
+        bassNote(barT + q * beat, bassRoots[chord], beat * 0.85);
+
+      // Pad chord: whole bar
+      padChord(barT, chords[chord], beat * 4.1);
+
+      // Melody: every 2 bars from bar 2
+      if (bar >= 2 && bar % 2 === 0) playMelody(barT);
+
+      // Build: extra kick on 8th before beat 3 from bar 8
+      if (bar >= 8) kick(barT + beat * 1.75, 0.5);
+
+      // Crash (open hat swell) on bar starts from bar 4
+      if (bar >= 4 && bar % 4 === 0) hihat(barT, 0.2, true);
+    }
+  }
+
+  // Audio MUST start inside a user gesture handler
+  // Create ctx fresh inside the handler for guaranteed unlock
+  function onGesture() {
+    if (started) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume().then(() => {
+      start();
+      const p = document.getElementById('audioPrompt');
+      if (p) { p.style.transition = 'opacity 0.5s'; p.style.opacity = '0'; setTimeout(() => p.remove(), 500); }
+    });
+  }
+
+  }
+})();
+
+// Scale iframes
+function scaleFrames() {
+  document.querySelectorAll('.mockup').forEach(m => {
+    const iframe = m.querySelector('iframe');
+    if (!iframe) return;
+    const w = m.offsetWidth;
+    const scale = w / 1280;
+    iframe.style.width = '1280px';
+    iframe.style.transform = `scale(${scale})`;
+    iframe.style.transformOrigin = 'top left';
+    iframe.style.height = (208 / scale) + 'px';
+    m.style.height = (208 + 30) + 'px'; // bar + content
+  });
+}
+scaleFrames();
+window.addEventListener('resize', scaleFrames);
+</script>
+</body>
+</html>
