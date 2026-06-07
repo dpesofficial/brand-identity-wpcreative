@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WP Creative — Light Brand</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --o: #F7991C; --g: #51B048; --y: #FDDB00;
+  --navy: #09102E; --ink: #09102E;
+  --cream: #FFFFFF; --white: #FAFAFA;
+  --muted: rgba(9,16,46,0.45);
+  --border: rgba(9,16,46,0.1);
+  --font: 'Inter', sans-serif;
+}
+body { background: var(--cream); font-family: var(--font); color: var(--ink); overflow-x: hidden; scrollbar-width: none; -ms-overflow-style: none; }
+body::-webkit-scrollbar { display: none; }
+
+/* ── NONSTOP LOOP (7s cycle) ── */
+@keyframes loopO {
+  0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  6%   { transform: scale(1.15) rotate(3deg); opacity: 1; }
+  10%  { transform: scale(1) rotate(0deg); opacity: 1; }
+  40%  { transform: scale(1) translateY(-5px); }
+  58%  { transform: scale(1) translateY(0); }
+  80%  { transform: scale(1); opacity: 1; }
+  87%  { transform: scale(0) rotate(-15deg); opacity: 0; }
+  100% { transform: scale(0) rotate(-15deg); opacity: 0; }
+}
+@keyframes loopG {
+  0%,2% { transform: scaleY(0); opacity: 0; }
+  8%    { transform: scaleY(1.1); opacity: 1; }
+  12%   { transform: scaleY(1); opacity: 1; }
+  43%   { transform: scaleY(1) translateY(-5px); }
+  60%   { transform: scaleY(1) translateY(0); }
+  80%   { transform: scaleY(1); opacity: 1; }
+  87%   { transform: scaleY(0); opacity: 0; }
+  100%  { transform: scaleY(0); opacity: 0; }
+}
+@keyframes loopYS {
+  0%,1% { transform: scale(0) rotate(-15deg); opacity: 0; }
+  7%    { transform: scale(1.15) rotate(3deg); opacity: 1; }
+  11%   { transform: scale(1) rotate(0deg); opacity: 1; }
+  46%   { transform: scale(1) translateY(-5px); }
+  63%   { transform: scale(1) translateY(0); }
+  80%   { transform: scale(1); opacity: 1; }
+  87%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  100%  { transform: scale(0) rotate(-15deg); opacity: 0; }
+}
+@keyframes loopC {
+  0%   { transform: scale(0); opacity: 0; }
+  5%   { transform: scale(1.15); opacity: 1; }
+  8%   { transform: scale(1); opacity: 1; }
+  42%  { transform: scale(1.08); }
+  62%  { transform: scale(1); }
+  80%  { transform: scale(1); opacity: 1; }
+  87%  { transform: scale(0); opacity: 0; }
+  100% { transform: scale(0); opacity: 0; }
+}
+@keyframes loopWP {
+  0%,13% { clip-path: inset(0 100% 0 0); opacity: 0; }
+  20%    { clip-path: inset(0 0% 0 0); opacity: 1; }
+  80%    { clip-path: inset(0 0% 0 0); opacity: 1; }
+  87%    { clip-path: inset(0 100% 0 0); opacity: 0; }
+  100%   { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+@keyframes loopCR {
+  0%,16% { clip-path: inset(0 100% 0 0); opacity: 0; }
+  24%    { clip-path: inset(0 0% 0 0); opacity: 1; }
+  80%    { clip-path: inset(0 0% 0 0); opacity: 1; }
+  87%    { clip-path: inset(0 100% 0 0); opacity: 0; }
+  100%   { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+@keyframes fadeUp    { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ticker    { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes strokeDraw {
+  0%  { stroke-dashoffset: 300; fill-opacity: 0; }
+  65% { stroke-dashoffset: 0;   fill-opacity: 0; }
+  100%{ stroke-dashoffset: 0;   fill-opacity: 1; }
+}
+
+/* ── HERO BANNER ── */
+.hero {
+  background: #FFFFFF;
+  padding: 64px 48px 56px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px solid rgba(9,16,46,0.08);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(247,153,28,0.05) 0%, transparent 70%);
+}
+.hero-logo { position: relative; z-index: 1; margin-bottom: 20px; animation: fadeUp 0.6s ease 0.2s both; }
+.hero-svg  { width: 280px; max-width: 80vw; overflow: visible; }
+.acc-o  { transform-origin: 28px 14px;      animation: loopO  7s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.acc-g  { transform-origin: 62px 9px;       animation: loopG  7s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.acc-ys { transform-origin: 94px 16px;      animation: loopYS 7s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.acc-c  { transform-origin: 8.74px 38.01px; animation: loopC  7s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.twp    { animation: loopWP 7s cubic-bezier(0.65,0,0.35,1) infinite; }
+.tcr    { animation: loopCR 7s cubic-bezier(0.65,0,0.35,1) infinite; }
+.hero-tag {
+  position: relative; z-index: 1;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(9,16,46,0.35);
+  animation: fadeUp 0.5s ease 1.4s both;
+}
+
+/* ── BENTO LIGHT GRID ── */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 130px;
+  gap: 1px;
+  background: var(--border);
+}
+@media (max-width: 700px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .b-3w { grid-column: span 2; }
+  .b-2h { grid-row: span 1; }
+}
+
+.bcell {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.25s;
+}
+.bcell:hover { filter: brightness(0.96); }
+.b-2w { grid-column: span 2; }
+.b-3w { grid-column: span 3; }
+.b-2h { grid-row: span 2; }
+
+/* cell themes */
+.bc-white  { background: var(--white); }
+.bc-cream  { background: var(--cream); }
+.bc-o      { background: var(--o); }
+.bc-g      { background: var(--g); }
+.bc-y      { background: var(--y); }
+.bc-navy   { background: var(--navy); }
+.bc-o-lt   { background: #FEF3E2; }
+.bc-g-lt   { background: #E8F5E7; }
+.bc-y-lt   { background: #FFFBCC; }
+.bc-ink    { background: #09102E; }
+
+/* ── BENTO CELL CONTENT ── */
+.cell-inner { padding: 20px 22px; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+.cell-label { font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.cell-value { font-size: 36px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+.cell-sub   { font-size: 11px; font-weight: 600; line-height: 1.4; }
+
+/* ── COLOUR STRIP ── */
+.colour-strip {
+  display: flex;
+  height: 64px;
+}
+.cs-chunk {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 8px 12px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-family: monospace;
+}
+
+/* ── TICKER ── */
+.ticker-wrap {
+  background: var(--navy);
+  overflow: hidden;
+  padding: 14px 0;
+  position: relative;
+}
+.ticker-wrap::before,
+.ticker-wrap::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0; width: 60px; z-index: 2;
+}
+.ticker-wrap::before { left: 0;  background: linear-gradient(90deg,  var(--navy), transparent); }
+.ticker-wrap::after  { right: 0; background: linear-gradient(-90deg, var(--navy), transparent); }
+.ticker-track {
+  display: flex; gap: 40px; width: max-content;
+  animation: ticker 20s linear infinite;
+}
+.ticker-item { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.25); white-space: nowrap; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── SECTIONS ── */
+.section { padding: 56px 40px; background: var(--white); border-top: 1px solid var(--border); }
+@media (max-width: 640px) { .section { padding: 40px 20px; } }
+.section-label { font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--o); margin-bottom: 8px; }
+.section-title { font-size: clamp(22px,3vw,36px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 28px; }
+.section-title em { font-style: normal; color: var(--o); }
+
+/* type scale */
+.type-specimen { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+@media (max-width: 600px) { .type-specimen { grid-template-columns: 1fr; } }
+.type-block { background: var(--white); padding: 28px; }
+.type-aa { font-size: clamp(56px,8vw,96px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.9; color: var(--ink); }
+.type-name { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+.type-scale-list { display: flex; flex-direction: column; gap: 8px; }
+.ts-row { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.ts-row:last-child { border-bottom: none; }
+.ts-sz { font-size: 10px; color: var(--muted); width: 36px; flex-shrink: 0; font-family: monospace; }
+
+/* pillars */
+.pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); }
+@media (max-width: 500px) { .pillars { grid-template-columns: 1fr; } }
+.pillar { background: var(--white); padding: 28px 24px; }
+.pillar:nth-child(1) .pillar-bar { background: var(--o); }
+.pillar:nth-child(2) .pillar-bar { background: var(--g); }
+.pillar:nth-child(3) .pillar-bar { background: var(--y); }
+.pillar:nth-child(4) .pillar-bar { background: var(--navy); }
+.pillar-bar { height: 3px; width: 28px; border-radius: 2px; margin-bottom: 16px; }
+.pillar-num { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-family: monospace; }
+.pillar-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+.pillar-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* stats */
+.stats-row {
+  display: flex;
+  background: var(--navy);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+@media (max-width: 600px) { .stats-row { flex-wrap: wrap; } }
+.stat { flex: 1; padding: 28px 20px; text-align: center; border-right: 1px solid rgba(255,255,255,0.06); }
+.stat:last-child { border-right: none; }
+@media (max-width: 600px) { .stat { flex: 0 0 50%; border-bottom: 1px solid rgba(255,255,255,0.06); } }
+.stat-n { font-size: clamp(24px,3vw,38px); font-weight: 900; letter-spacing: -0.04em; }
+.stat-l { font-size: 10px; color: rgba(255,255,255,0.35); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+/* footer */
+.brand-footer {
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.footer-wm { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
+.footer-wm span { color: var(--o); }
+.footer-meta { font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- HERO — dark navy with animated logo -->
+<div class="hero">
+  <div class="hero-logo">
+    <svg class="hero-svg" viewBox="0 0 294.4 74.14" xmlns="http://www.w3.org/2000/svg">
+      <g class="acc-o"><path fill="#F7991C" d="M37.53,24.59c-0.84,0.09-1.71-0.24-2.28-0.93L19.21,4.29c-0.92-1.11-0.77-2.76,0.35-3.68c1.11-0.92,2.76-0.77,3.68,0.35l16.03,19.37c0.92,1.11,0.77,2.76-0.35,3.68C38.51,24.35,38.02,24.54,37.53,24.59z"/></g>
+      <g class="acc-g"><path fill="#51B048" d="M62.18,18.15c-0.02,0-0.03,0-0.05,0c-1.45-0.03-2.59-1.22-2.57-2.67l0.22-11.57c0.03-1.45,1.24-2.57,2.67-2.57c1.45,0.03,2.59,1.22,2.57,2.67L64.8,15.59C64.77,17.02,63.61,18.15,62.18,18.15z"/></g>
+      <g class="acc-ys"><path fill="#FDDB00" d="M87.67,25.12c-0.6,0-1.2-0.2-1.69-0.62c-1.1-0.93-1.24-2.59-0.31-3.69L97.34,7.04c0.93-1.1,2.59-1.24,3.69-0.31c1.1,0.93,1.24,2.59,0.31,3.69L89.66,24.2C89.15,24.81,88.41,25.12,87.67,25.12z"/></g>
+      <g class="acc-c"><path fill="#FDDB00" d="M8.74,46.75C3.92,46.75,0,42.83,0,38.01c0-4.82,3.92-8.74,8.74-8.74s8.74,3.92,8.74,8.74C17.48,42.83,13.56,46.75,8.74,46.75z M8.74,34.51c-1.93,0-3.5,1.57-3.5,3.5c0,1.93,1.57,3.5,3.5,3.5c1.93,0,3.5-1.57,3.5-3.5C12.24,36.08,10.67,34.51,8.74,34.51z"/></g>
+      <g class="twp"><path fill="#09102E" d="M69.55,50.82l-5.24,14.18h-5.58l-6.06-18.17l-6.06,18.17h-5.58l-8.94-24.52h6.11l5.77,17.79l6.01-17.79h5.53l6.01,17.84l2.98-8.75c1.11-3.65,1.78-6.44,1.25-9.09h5.53C71.86,43.37,71.04,46.59,69.55,50.82z"/><path fill="#09102E" d="M101.09,52.75c0,7.31-5.19,12.84-12.07,12.84c-3.65,0-6.68-1.68-8.66-4.38v12.93h-5.38V40.49h5.38v3.8c1.97-2.69,5-4.38,8.66-4.38C95.9,39.91,101.09,45.44,101.09,52.75z M95.51,52.75c0-4.33-3.22-7.64-7.55-7.64c-4.33,0-7.6,3.32-7.6,7.64c0,4.33,3.27,7.64,7.6,7.64C92.29,60.39,95.51,57.07,95.51,52.75z"/></g>
+      <g class="tcr"><path fill="#09102E" d="M112.53,52.75c0-7.31,5.63-12.84,13.13-12.84c6.4,0,11.44,4.04,12.74,9.81h-5.72c-1.15-2.74-3.8-4.62-7.02-4.62c-4.33,0-7.6,3.32-7.6,7.64c0,4.33,3.27,7.64,7.6,7.64c3.22,0,5.87-1.88,7.02-4.62h5.72c-1.3,5.77-6.35,9.81-12.74,9.81C118.15,65.58,112.53,60.06,112.53,52.75z"/><path fill="#09102E" d="M155.51,40.1v5.53c-5.19,0-8.22,2.93-8.22,7.45v11.92h-5.38V40.49h5.38v4.09C149.21,41.78,152.05,40.1,155.51,40.1z"/><path fill="#09102E" d="M182.48,54.81h-20.29c0.77,3.56,3.7,5.91,7.55,5.91c2.84,0,5.29-1.3,6.54-3.17h5.96c-1.97,4.81-6.78,8.03-12.6,8.03c-7.6,0-13.22-5.53-13.22-12.84s5.63-12.84,13.08-12.84c7.5,0,13.13,5.53,13.13,12.89C182.63,53.32,182.58,54.24,182.48,54.81z M162.24,50.39h14.57c-0.87-3.37-3.75-5.63-7.31-5.63S163.15,47.03,162.24,50.39z"/><path fill="#09102E" d="M213.97,59.82v5.19h-1.54c-3.46,0-5.63-1.44-6.3-4.13c-1.97,2.88-5.1,4.71-8.85,4.71c-6.92,0-12.07-5.53-12.07-12.84s5.14-12.84,12.07-12.84c3.61,0,6.63,1.68,8.61,4.38v-3.8h5.38v17.07c0,1.39,0.82,2.26,2.26,2.26H213.97z M205.9,52.75c0-4.33-3.22-7.64-7.55-7.64c-4.38,0-7.6,3.32-7.6,7.64c0,4.33,3.22,7.64,7.6,7.64C202.67,60.39,205.9,57.07,205.9,52.75z"/><path fill="#09102E" d="M224.36,45.39v11.2c0,2.16,1.35,3.46,3.61,3.46h2.45v4.95h-3.22c-5.34,0-8.22-2.69-8.22-7.55V45.39h-4.14v-4.9h2.5c1.25,0,1.92-0.67,1.92-1.92v-4.71h5.1v6.64h6.06v4.9H224.36z"/><path fill="#09102E" d="M233.49,32.94c0-1.97,1.49-3.41,3.41-3.41c1.97,0,3.46,1.44,3.46,3.41c0,1.92-1.49,3.41-3.46,3.41C234.98,36.35,233.49,34.86,233.49,32.94z M234.21,40.49h5.38v24.52h-5.38V40.49z"/><path fill="#09102E" d="M264.79,50.73l-6.11,14.28h-5.63l-10.43-24.52h6.15l7.16,17.93l3.65-8.85c1.39-3.61,1.92-6.54,1.39-9.09h5.53C267.1,43.28,266.52,46.64,264.79,50.73z"/><path fill="#09102E" d="M294.26,54.81h-20.29c0.77,3.56,3.7,5.91,7.55,5.91c2.84,0,5.29-1.3,6.54-3.17h5.96c-1.97,4.81-6.78,8.03-12.6,8.03c-7.6,0-13.22-5.53-13.22-12.84s5.63-12.84,13.08-12.84c7.5,0,13.13,5.53,13.13,12.89C294.4,53.32,294.36,54.24,294.26,54.81z M274.02,50.39h14.57c-0.87-3.37-3.75-5.63-7.31-5.63S274.93,47.03,274.02,50.39z"/></g>
+    </svg>
+  </div>
+  <div class="hero-tag">WordPress Agency for Marketing Teams · Est. 2012</div>
+</div>
+
+<!-- COLOUR STRIP -->
+<div class="colour-strip">
+  <div class="cs-chunk" style="background:#F7991C;color:rgba(255,255,255,0.8);">#F7991C</div>
+  <div class="cs-chunk" style="background:#51B048;color:rgba(255,255,255,0.8);">#51B048</div>
+  <div class="cs-chunk" style="background:#FDDB00;color:rgba(0,0,0,0.5);">#FDDB00</div>
+  <div class="cs-chunk" style="background:#09102E;color:rgba(255,255,255,0.35);">#09102E</div>
+  <div class="cs-chunk" style="background:#F2EFE9;color:rgba(9,16,46,0.4);border:1px solid rgba(9,16,46,0.08);">#F2EFE9</div>
+</div>
+
+<!-- BENTO GRID — light version -->
+<div class="bento">
+
+  <!-- Wordmark on orange -->
+  <div class="bcell bc-o b-2w b-2h">
+    <div class="cell-inner" style="justify-content:space-between;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.7);">Brand Mark</div>
+      <div>
+        <div style="font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-0.04em;color:#fff;line-height:1;">wp<br>creative</div>
+        <div style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-top:10px;">Est. 2012 · Sydney</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Type Aa on cream -->
+  <div class="bcell bc-cream">
+    <div class="cell-inner" style="align-items:flex-start;justify-content:space-between;">
+      <div style="font-size:56px;font-weight:900;letter-spacing:-0.05em;line-height:0.9;color:var(--navy);">Aa</div>
+      <div style="font-size:9px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);">Inter · 900</div>
+    </div>
+  </div>
+
+  <!-- 1.2k stat — green -->
+  <div class="bcell bc-g">
+    <div class="cell-inner" style="justify-content:flex-end;">
+      <div style="font-size:42px;font-weight:900;color:#fff;letter-spacing:-0.05em;line-height:1;">1.2k</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-top:3px;">Projects</div>
+    </div>
+  </div>
+
+  <!-- Tagline — white -->
+  <div class="bcell bc-white b-2w">
+    <div class="cell-inner" style="justify-content:center;align-items:flex-start;">
+      <div style="font-size:clamp(13px,1.8vw,18px);font-weight:800;color:var(--navy);line-height:1.3;letter-spacing:-0.02em;">Devs who <span style="color:var(--o);">actually</span><br>get marketing.</div>
+    </div>
+  </div>
+
+  <!-- 12+ years — yellow -->
+  <div class="bcell bc-y">
+    <div class="cell-inner" style="justify-content:flex-end;">
+      <div style="font-size:42px;font-weight:900;color:var(--navy);letter-spacing:-0.05em;line-height:1;">12+</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(9,16,46,0.5);margin-top:3px;">Years</div>
+    </div>
+  </div>
+
+  <!-- GrowthStack — light green bg -->
+  <div class="bcell bc-g-lt b-2w">
+    <div class="cell-inner" style="justify-content:space-between;">
+      <div style="font-size:9px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:rgba(81,176,72,0.8);">Framework</div>
+      <div>
+        <div style="font-size:18px;font-weight:900;color:var(--navy);letter-spacing:-0.02em;">GrowthStack™</div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+          <span style="font-size:9px;font-weight:700;padding:3px 8px;border-radius:12px;border:1px solid rgba(247,153,28,0.4);color:var(--o);">Performance</span>
+          <span style="font-size:9px;font-weight:700;padding:3px 8px;border-radius:12px;border:1px solid rgba(81,176,72,0.4);color:var(--g);">SEO</span>
+          <span style="font-size:9px;font-weight:700;padding:3px 8px;border-radius:12px;border:1px solid rgba(253,219,0,0.5);color:#a08000;">CRO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 100% in-house — orange light -->
+  <div class="bcell bc-o-lt">
+    <div class="cell-inner" style="justify-content:flex-end;">
+      <div style="font-size:32px;font-weight:900;color:var(--o);letter-spacing:-0.04em;line-height:1;">100%</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:3px;">In-House</div>
+    </div>
+  </div>
+
+  <!-- Voice quote — navy -->
+  <div class="bcell bc-navy b-2w">
+    <div class="cell-inner" style="justify-content:center;">
+      <div style="font-size:28px;font-weight:900;color:var(--o);line-height:1;opacity:0.5;margin-bottom:-4px;">"</div>
+      <div style="font-size:clamp(12px,1.6vw,15px);font-weight:700;color:#fff;line-height:1.4;">Not an agency.<br>A growth partner.</div>
+    </div>
+  </div>
+
+  <!-- Marketechs — yellow -->
+  <div class="bcell bc-y b-2w">
+    <div class="cell-inner" style="align-items:center;justify-content:center;text-align:center;">
+      <div style="font-size:clamp(18px,2.5vw,26px);font-weight:900;color:var(--navy);letter-spacing:-0.03em;">Marketechs™</div>
+      <div style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(9,16,46,0.45);margin-top:6px;">Marketing × Technical</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">University of Oxford</span><span class="ticker-item">·</span>
+    <span class="ticker-item">UTS</span><span class="ticker-item">·</span>
+    <span class="ticker-item">UNSW</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Transport for NSW</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Quantium</span><span class="ticker-item">·</span>
+    <span class="ticker-item">nib Eyecare</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Bonds</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Flare HR</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Crown Furniture</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Gregory Jewellers</span><span class="ticker-item">·</span>
+    <span class="ticker-item">University of Oxford</span><span class="ticker-item">·</span>
+    <span class="ticker-item">UTS</span><span class="ticker-item">·</span>
+    <span class="ticker-item">UNSW</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Transport for NSW</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Quantium</span><span class="ticker-item">·</span>
+    <span class="ticker-item">nib Eyecare</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Bonds</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Flare HR</span><span class="ticker-item">·</span>
+  </div>
+</div>
+
+<!-- TYPE SPECIMEN -->
+<div class="section">
+  <div class="section-label">Typography</div>
+  <div class="section-title">Inter — <em>the typeface.</em></div>
+  <div class="type-specimen">
+    <div class="type-block">
+      <div class="type-aa">Aa</div>
+      <div class="type-name">Inter · Primary · All weights</div>
+    </div>
+    <div class="type-block">
+      <div class="type-scale-list">
+        <div class="ts-row"><span class="ts-sz">900</span><span style="font-size:20px;font-weight:900;color:var(--ink);">Display Black</span></div>
+        <div class="ts-row"><span class="ts-sz">700</span><span style="font-size:17px;font-weight:700;color:var(--ink);">Bold Heading</span></div>
+        <div class="ts-row"><span class="ts-sz">500</span><span style="font-size:15px;font-weight:500;color:var(--muted);">Medium Body</span></div>
+        <div class="ts-row"><span class="ts-sz">400</span><span style="font-size:13px;font-weight:400;color:var(--muted);">Regular caption</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BRAND PILLARS -->
+<div class="section" style="background:var(--cream);padding-top:0;padding-bottom:0;">
+  <div class="pillars">
+    <div class="pillar"><div class="pillar-bar"></div><div class="pillar-num">01</div><div class="pillar-title">Commercial First</div><div class="pillar-body">Every decision maps to ARR, retention, or leverage.</div></div>
+    <div class="pillar"><div class="pillar-bar"></div><div class="pillar-num">02</div><div class="pillar-title">Senior Only</div><div class="pillar-body">No juniors. No outsourcing. No exceptions.</div></div>
+    <div class="pillar"><div class="pillar-bar"></div><div class="pillar-num">03</div><div class="pillar-title">Marketechs™</div><div class="pillar-body">Strategy and execution in one team.</div></div>
+    <div class="pillar"><div class="pillar-bar"></div><div class="pillar-num">04</div><div class="pillar-title">Transparent</div><div class="pillar-body">You own everything. Nothing lives only with us.</div></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat"><div class="stat-n" style="color:var(--o);">1,200+</div><div class="stat-l">Projects</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--g);">12+</div><div class="stat-l">Years</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--y);">100+</div><div class="stat-l">Reviews</div></div>
+  <div class="stat"><div class="stat-n" style="color:#fff;">100%</div><div class="stat-l">In-House</div></div>
+</div>
+
+<!-- FOOTER -->
+<div class="brand-footer">
+  <div class="footer-wm">wp<span>.</span>creative</div>
+  <div class="footer-meta">Light Brand System · wpcreative.com.au</div>
+</div>
+
+</body>
+</html>

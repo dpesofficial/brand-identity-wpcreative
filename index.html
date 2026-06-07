@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WP Creative — Brand System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --o: #F7991C; --g: #51B048; --y: #FDDB00;
+  --navy: #09102E; --surface: #0d1538; --card: #111c42;
+  --border: rgba(255,255,255,0.08);
+  --plus: #F7991C; /* the cross divider colour */
+  --font: 'Inter', sans-serif;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--plus);
+  font-family: var(--font);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+/* ═══ PLUS GRID ═══ */
+.plus-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: 100vw; height: 100vh;
+  gap: 2px; /* the plus sign */
+}
+
+/* ═══ SHARED CARD BASE ═══ */
+.quad {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* card label — bottom strip */
+.card-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(9,16,46,0.7);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  z-index: 20;
+  transition: background 0.25s;
+}
+.quad:hover .card-label { background: rgba(247,153,28,0.18); }
+
+.lbl-left { display: flex; flex-direction: column; gap: 1px; }
+.lbl-num  { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+.lbl-name { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+.lbl-arrow {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(247,153,28,0.15); border: 1px solid rgba(247,153,28,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--o);
+  transition: background 0.25s, transform 0.25s;
+}
+.quad:hover .lbl-arrow { background: var(--o); color: #fff; transform: translateX(3px); }
+
+/* hover overlay flash */
+.quad::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(247,153,28,0.04);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  z-index: 10;
+}
+.quad:hover::after { opacity: 1; }
+
+/* ═══ CARD 1 — LIVE LOGO ANIMATION (top-left) ═══ */
+.card-logo {
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, var(--surface) 0%, #060c22 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+/* ambient blobs */
+@keyframes glowP { 0%,100%{opacity:0;transform:scale(1);} 50%{opacity:0.7;transform:scale(1.15);} }
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(60px);
+  pointer-events: none; z-index: 0;
+  animation: glowP 6s ease-in-out infinite;
+}
+.blob-o { width:200px;height:200px;background:var(--o);top:-60px;left:5%;opacity:0.08;animation-delay:0s; }
+.blob-g { width:160px;height:160px;background:var(--g);bottom:-40px;right:8%;opacity:0.06;animation-delay:2s; }
+.blob-y { width:120px;height:120px;background:var(--y);top:20%;right:2%;opacity:0.05;animation-delay:4s; }
+
+/* wave floor */
+@keyframes waveX { 0%{transform:translateX(0%);} 100%{transform:translateX(-50%);} }
+.wave-floor {
+  position: absolute; bottom:0; left:0;
+  width:200%; height:70px; opacity:0.05; pointer-events:none;
+}
+.wave-floor svg { width:100%; height:100%; }
+.wave-floor.w1 { animation: waveX 9s linear infinite; }
+.wave-floor.w2 { animation: waveX 13s linear infinite reverse; opacity:0.03; bottom:5px; }
+
+/* grad pulse — starts after 6s */
+@keyframes gradPulse { 0%,100%{opacity:0;transform:translate(-50%,-50%) scale(1);} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.18);} }
+.grad-pulse {
+  position: absolute; left:50%; top:50%;
+  width:400px; height:240px; border-radius:50%; filter:blur(72px);
+  pointer-events:none;
+  animation: gradPulse 6s ease-in-out 6s infinite;
+  animation-fill-mode: backwards;
+  background: radial-gradient(ellipse,rgba(247,153,28,0.08) 0%,rgba(81,176,72,0.04) 45%,transparent 70%);
+}
+.grad-pulse.p2 { animation-delay:9s; background:radial-gradient(ellipse,rgba(253,219,0,0.06) 0%,rgba(247,153,28,0.03) 50%,transparent 70%); }
+
+/* logo SVG */
+.logo-svg {
+  position: relative; z-index: 2;
+  width: clamp(160px, 22vw, 280px);
+  overflow: visible;
+  filter: drop-shadow(0 4px 24px rgba(0,0,0,0.6));
+  margin-bottom: 10px;
+}
+
+@keyframes fadeUp  { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+
+/* ── NONSTOP LOOP KEYFRAMES (10s cycle each) ── */
+@keyframes loopO {
+  0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  5%   { transform: scale(1.15) rotate(3deg); opacity: 1; }
+  9%   { transform: scale(1) rotate(0deg); opacity: 1; }
+  38%  { transform: scale(1) rotate(0deg) translateY(-5px); opacity: 1; }
+  58%  { transform: scale(1) rotate(0deg) translateY(0px); opacity: 1; }
+  82%  { transform: scale(1) rotate(0deg); opacity: 1; }
+  88%  { transform: scale(0) rotate(-15deg); opacity: 0; }
+  100% { transform: scale(0) rotate(-15deg); opacity: 0; }
+}
+@keyframes loopG {
+  0%   { transform: scaleY(0); opacity: 0; }
+  3%   { transform: scaleY(0); opacity: 0; }
+  8%   { transform: scaleY(1.12); opacity: 1; }
+  12%  { transform: scaleY(1); opacity: 1; }
+  42%  { transform: scaleY(1) translateY(-5px); opacity: 1; }
+  62%  { transform: scaleY(1) translateY(0px); opacity: 1; }
+  82%  { transform: scaleY(1); opacity: 1; }
+  88%  { transform: scaleY(0); opacity: 0; }
+  100% { transform: scaleY(0); opacity: 0; }
+}
+@keyframes loopYS {
+  0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  2%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  7%   { transform: scale(1.15) rotate(3deg); opacity: 1; }
+  11%  { transform: scale(1) rotate(0deg); opacity: 1; }
+  46%  { transform: scale(1) rotate(0deg) translateY(-5px); opacity: 1; }
+  66%  { transform: scale(1) rotate(0deg) translateY(0px); opacity: 1; }
+  82%  { transform: scale(1); opacity: 1; }
+  88%  { transform: scale(0) rotate(-15deg); opacity: 0; }
+  100% { transform: scale(0) rotate(-15deg); opacity: 0; }
+}
+@keyframes loopWP {
+  0%,13% { clip-path: inset(0 100% 0 0); opacity: 0; }
+  20%    { clip-path: inset(0 0% 0 0);   opacity: 1; }
+  82%    { clip-path: inset(0 0% 0 0);   opacity: 1; }
+  88%    { clip-path: inset(0 100% 0 0); opacity: 0; }
+  100%   { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+@keyframes loopCR {
+  0%,16% { clip-path: inset(0 100% 0 0); opacity: 0; }
+  24%    { clip-path: inset(0 0% 0 0);   opacity: 1; }
+  82%    { clip-path: inset(0 0% 0 0);   opacity: 1; }
+  88%    { clip-path: inset(0 100% 0 0); opacity: 0; }
+  100%   { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.acc-o  { transform-origin: 28px 14px;      animation: loopO  10s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.acc-g  { transform-origin: 62px 9px;       animation: loopG  10s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.acc-ys { transform-origin: 94px 16px;      animation: loopYS 10s cubic-bezier(0.34,1.56,0.64,1) infinite; }
+.txt-wp { animation: loopWP 10s cubic-bezier(0.65,0,0.35,1) infinite; }
+.txt-cr { animation: loopCR 10s cubic-bezier(0.65,0,0.35,1) infinite; }
+
+.logo-tag {
+  position: relative; z-index: 2;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+  animation: fadeUp 0.5s ease 1.4s both;
+}
+
+/* ═══ CARDS 2–4 — IFRAME PREVIEWS ═══ */
+.card-preview { background: #060c22; }
+.preview-wrap {
+  position: absolute; inset: 0; bottom: 40px; /* leave space for label */
+  overflow: hidden;
+}
+.preview-wrap iframe {
+  width: 1300px; height: 800px; border: none;
+  transform-origin: top left;
+  pointer-events: none;
+  position: absolute; top: 0; left: 0;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 700px) {
+  html, body { overflow: auto; }
+  .plus-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 56vw);
+    height: auto;
+  }
+  .logo-svg { width: clamp(140px, 50vw, 220px); }
+}
+</style>
+</head>
+<body>
+
+<div class="plus-grid">
+
+  <!-- ╔══ TOP-LEFT: LIVE LOGO ══╗ -->
+  <a class="quad card-logo" href="wpcreative_logo_animation.html" target="_blank">
+
+    <div class="blob blob-o"></div>
+    <div class="blob blob-g"></div>
+    <div class="blob blob-y"></div>
+
+    <div class="grad-pulse"></div>
+    <div class="grad-pulse p2"></div>
+
+    <div class="wave-floor w1">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none">
+        <path d="M0,35 C150,8 350,60 600,35 C850,8 1050,60 1200,35 L1200,70 L0,70 Z" fill="url(#wg1)"/>
+        <defs><linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F7991C"/>
+          <stop offset="50%" stop-color="#51B048"/>
+          <stop offset="100%" stop-color="#FDDB00"/>
+        </linearGradient></defs>
+      </svg>
+    </div>
+    <div class="wave-floor w2">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none">
+        <path d="M0,45 C200,18 400,58 600,45 C800,30 1000,58 1200,40 L1200,70 L0,70 Z" fill="url(#wg2)"/>
+        <defs><linearGradient id="wg2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FDDB00"/>
+          <stop offset="50%" stop-color="#F7991C"/>
+          <stop offset="100%" stop-color="#51B048"/>
+        </linearGradient></defs>
+      </svg>
+    </div>
+
+    <svg class="logo-svg" viewBox="0 0 294.4 74.14" xmlns="http://www.w3.org/2000/svg">
+      <g class="acc-o"><path fill="#F7991C" d="M37.53,24.59c-0.84,0.09-1.71-0.24-2.28-0.93L19.21,4.29c-0.92-1.11-0.77-2.76,0.35-3.68c1.11-0.92,2.76-0.77,3.68,0.35l16.03,19.37c0.92,1.11,0.77,2.76-0.35,3.68C38.51,24.35,38.02,24.54,37.53,24.59z"/></g>
+      <g class="acc-g"><path fill="#51B048" d="M62.18,18.15c-0.02,0-0.03,0-0.05,0c-1.45-0.03-2.59-1.22-2.57-2.67l0.22-11.57c0.03-1.45,1.24-2.57,2.67-2.57c1.45,0.03,2.59,1.22,2.57,2.67L64.8,15.59C64.77,17.02,63.61,18.15,62.18,18.15z"/></g>
+      <g class="acc-ys"><path fill="#FDDB00" d="M87.67,25.12c-0.6,0-1.2-0.2-1.69-0.62c-1.1-0.93-1.24-2.59-0.31-3.69L97.34,7.04c0.93-1.1,2.59-1.24,3.69-0.31c1.1,0.93,1.24,2.59,0.31,3.69L89.66,24.2C89.15,24.81,88.41,25.12,87.67,25.12z"/></g>
+      <g class="txt-wp">
+        <path fill="#fff" d="M69.55,50.82l-5.24,14.18h-5.58l-6.06-18.17l-6.06,18.17h-5.58l-8.94-24.52h6.11l5.77,17.79l6.01-17.79h5.53l6.01,17.84l2.98-8.75c1.11-3.65,1.78-6.44,1.25-9.09h5.53C71.86,43.37,71.04,46.59,69.55,50.82z"/>
+        <path fill="#fff" d="M101.09,52.75c0,7.31-5.19,12.84-12.07,12.84c-3.65,0-6.68-1.68-8.66-4.38v12.93h-5.38V40.49h5.38v3.8c1.97-2.69,5-4.38,8.66-4.38C95.9,39.91,101.09,45.44,101.09,52.75z M95.51,52.75c0-4.33-3.22-7.64-7.55-7.64c-4.33,0-7.6,3.32-7.6,7.64c0,4.33,3.27,7.64,7.6,7.64C92.29,60.39,95.51,57.07,95.51,52.75z"/>
+      </g>
+      <g class="txt-cr">
+        <path fill="#fff" d="M112.53,52.75c0-7.31,5.63-12.84,13.13-12.84c6.4,0,11.44,4.04,12.74,9.81h-5.72c-1.15-2.74-3.8-4.62-7.02-4.62c-4.33,0-7.6,3.32-7.6,7.64c0,4.33,3.27,7.64,7.6,7.64c3.22,0,5.87-1.88,7.02-4.62h5.72c-1.3,5.77-6.35,9.81-12.74,9.81C118.15,65.58,112.53,60.06,112.53,52.75z"/>
+        <path fill="#fff" d="M155.51,40.1v5.53c-5.19,0-8.22,2.93-8.22,7.45v11.92h-5.38V40.49h5.38v4.09C149.21,41.78,152.05,40.1,155.51,40.1z"/>
+        <path fill="#fff" d="M182.48,54.81h-20.29c0.77,3.56,3.7,5.91,7.55,5.91c2.84,0,5.29-1.3,6.54-3.17h5.96c-1.97,4.81-6.78,8.03-12.6,8.03c-7.6,0-13.22-5.53-13.22-12.84s5.63-12.84,13.08-12.84c7.5,0,13.13,5.53,13.13,12.89C182.63,53.32,182.58,54.24,182.48,54.81z M162.24,50.39h14.57c-0.87-3.37-3.75-5.63-7.31-5.63S163.15,47.03,162.24,50.39z"/>
+        <path fill="#fff" d="M213.97,59.82v5.19h-1.54c-3.46,0-5.63-1.44-6.3-4.13c-1.97,2.88-5.1,4.71-8.85,4.71c-6.92,0-12.07-5.53-12.07-12.84s5.14-12.84,12.07-12.84c3.61,0,6.63,1.68,8.61,4.38v-3.8h5.38v17.07c0,1.39,0.82,2.26,2.26,2.26H213.97z M205.9,52.75c0-4.33-3.22-7.64-7.55-7.64c-4.38,0-7.6,3.32-7.6,7.64c0,4.33,3.22,7.64,7.6,7.64C202.67,60.39,205.9,57.07,205.9,52.75z"/>
+        <path fill="#fff" d="M224.36,45.39v11.2c0,2.16,1.35,3.46,3.61,3.46h2.45v4.95h-3.22c-5.34,0-8.22-2.69-8.22-7.55V45.39h-4.14v-4.9h2.5c1.25,0,1.92-0.67,1.92-1.92v-4.71h5.1v6.64h6.06v4.9H224.36z"/>
+        <path fill="#fff" d="M233.49,32.94c0-1.97,1.49-3.41,3.41-3.41c1.97,0,3.46,1.44,3.46,3.41c0,1.92-1.49,3.41-3.46,3.41C234.98,36.35,233.49,34.86,233.49,32.94z M234.21,40.49h5.38v24.52h-5.38V40.49z"/>
+        <path fill="#fff" d="M264.79,50.73l-6.11,14.28h-5.63l-10.43-24.52h6.15l7.16,17.93l3.65-8.85c1.39-3.61,1.92-6.54,1.39-9.09h5.53C267.1,43.28,266.52,46.64,264.79,50.73z"/>
+        <path fill="#fff" d="M294.26,54.81h-20.29c0.77,3.56,3.7,5.91,7.55,5.91c2.84,0,5.29-1.3,6.54-3.17h5.96c-1.97,4.81-6.78,8.03-12.6,8.03c-7.6,0-13.22-5.53-13.22-12.84s5.63-12.84,13.08-12.84c7.5,0,13.13,5.53,13.13,12.89C294.4,53.32,294.36,54.24,294.26,54.81z M274.02,50.39h14.57c-0.87-3.37-3.75-5.63-7.31-5.63S274.93,47.03,274.02,50.39z"/>
+      </g>
+    </svg>
+
+    <div class="logo-tag">WordPress Agency for Marketing Teams</div>
+
+    <div class="card-label">
+      <div class="lbl-left">
+        <span class="lbl-num">01</span>
+        <span class="lbl-name">Brand Animation</span>
+      </div>
+      <div class="lbl-arrow">→</div>
+    </div>
+  </a>
+
+  <!-- ╔══ TOP-RIGHT: V1 BRAND PAGE ══╗ -->
+  <a class="quad card-preview" href="wpcreative_logo_animation.html" target="_blank">
+    <div class="preview-wrap">
+      <iframe src="wpcreative_logo_animation.html" loading="lazy" title="V1"></iframe>
+    </div>
+    <div class="card-label">
+      <div class="lbl-left">
+        <span class="lbl-num">02</span>
+        <span class="lbl-name">Dark Brand Showcase</span>
+      </div>
+      <div class="lbl-arrow">→</div>
+    </div>
+  </a>
+
+  <!-- ╔══ BOTTOM-LEFT: V2 BENTO ══╗ -->
+  <a class="quad card-preview" href="wpc_v2_bento.html" target="_blank">
+    <div class="preview-wrap">
+      <iframe src="wpc_v2_bento.html" loading="lazy" title="V2"></iframe>
+    </div>
+    <div class="card-label">
+      <div class="lbl-left">
+        <span class="lbl-num">03</span>
+        <span class="lbl-name">Bento Mosaic Grid</span>
+      </div>
+      <div class="lbl-arrow">→</div>
+    </div>
+  </a>
+
+  <!-- ╔══ BOTTOM-RIGHT: V3 LIGHT ══╗ -->
+  <a class="quad card-preview" href="wpc_v3_light.html" target="_blank">
+    <div class="preview-wrap">
+      <iframe src="wpc_v3_light.html" loading="lazy" title="V3"></iframe>
+    </div>
+    <div class="card-label">
+      <div class="lbl-left">
+        <span class="lbl-num">04</span>
+        <span class="lbl-name">Light Brand Mix</span>
+      </div>
+      <div class="lbl-arrow">→</div>
+    </div>
+  </a>
+
+</div>
+
+<script>
+  function scaleIframes() {
+    document.querySelectorAll('.preview-wrap').forEach(wrap => {
+      const iframe = wrap.querySelector('iframe');
+      if (!iframe) return;
+      const scale = wrap.offsetWidth / 1280;
+      iframe.style.transform = `scale(${scale})`;
+      iframe.style.height = (wrap.offsetHeight / scale) + 'px';
+    });
+  }
+  scaleIframes();
+  window.addEventListener('resize', scaleIframes);
+</script>
+</body>
+</html>
